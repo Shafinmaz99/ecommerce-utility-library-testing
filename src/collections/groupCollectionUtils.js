@@ -7,9 +7,17 @@
 export function groupBy(arr, key) {
   const result = {};
 
-  for (const item of arr) {
-    result[item[key]] = item;
+
+for (const item of arr) {
+  const category = item[key];
+
+  if (!result[category]) {
+    result[category] = [];
   }
+
+  result[category].push(item);
+}
+
 
   return result;
 }
