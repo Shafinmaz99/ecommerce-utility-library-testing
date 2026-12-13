@@ -1,0 +1,18 @@
+
+# Dependencies
+node_modules/
+
+# Test coverage
+coverage/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary and system files
+*.log
+.DS_Store
+
+# Build output
+dist/
