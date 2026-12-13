@@ -4,7 +4,7 @@
  * @returns {number[]} Sorted array.
  */
 export function sortAscending(arr) {
-  return [...arr].sort();
+  return [...arr].sort((a, b) => a - b);
 }
 
 /**
