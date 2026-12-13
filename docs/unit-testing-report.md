@@ -61,8 +61,9 @@ During testing, I identified and reported six defects using the GitHub issue tra
 | #4 | groupBy() | Overwrote items with the same category |
 | #5 | isEmail() | Reversed the email validation condition |
 | #6 | sortAscending() | Sorted numbers as strings instead of numerically |
+| #7 | partition() | Incorrectly places failed items in the pass array |
 
-I corrected these defects, tested the changes, and pushed the updated code to GitHub. All six issues were subsequently closed.
+I identified seven defects during testing and source code inspection. Six defects were corrected, verified through unit testing, and pushed to GitHub. Their corresponding issues were closed. The seventh defect in the partition() function was reported as Issue #7 and remains open because it has not yet been fixed or tested.
 
 ## 6. GitHub Actions
 
@@ -106,6 +107,7 @@ Further testing would be useful to improve confidence in the remaining functions
 This assignment helped me understand practical unit testing, debugging, version control, continuous integration, and code coverage reporting.
 
 I implemented 30 unit tests, identified and corrected six defects, and documented the issues on GitHub.
+An additional defect was identified in partition() and reported as Issue #7 for future correction.
 
 I also configured an automated testing workflow with GitHub Actions and integrated Coveralls for reporting code coverage.
 
