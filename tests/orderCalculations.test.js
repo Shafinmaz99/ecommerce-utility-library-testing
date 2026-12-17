@@ -23,6 +23,14 @@ describe('subtract function', () => {
   it('handles a negative result', () => {
     expect(subtract(5, 10)).toBe(-5);
   });
+
+  it('handles a negative first number', () => {
+  expect(subtract(-5, 3)).toBe(-8);
+});
+
+it('handles decimal subtraction', () => {
+  expect(subtract(0.3, 0.1)).toBeCloseTo(0.2);
+});
 });
 
 // Tests for calculating product totals
@@ -38,6 +46,14 @@ describe('multiply function', () => {
   it('handles decimal prices', () => {
     expect(multiply(19.99, 2)).toBeCloseTo(39.98);
   });
+
+  it('handles negative numbers', () => {
+  expect(multiply(-5, 3)).toBe(-15);
+});
+
+it('handles small decimal values', () => {
+  expect(multiply(0.1, 0.2)).toBeCloseTo(0.02);
+});
 });
 
 // Tests for rounding product prices
@@ -53,4 +69,12 @@ describe('roundTo function', () => {
   it('handles a whole number', () => {
     expect(roundTo(25, 2)).toBe(25);
   });
+
+  it('rounds to three decimal places', () => {
+  expect(roundTo(3.14159, 3)).toBe(3.142);
+});
+
+it('rounds to the nearest whole number', () => {
+  expect(roundTo(7.86, 0)).toBe(8);
+});
 });

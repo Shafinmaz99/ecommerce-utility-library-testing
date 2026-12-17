@@ -20,6 +20,14 @@ describe('sum function', () => {
   it('handles decimal prices', () => {
     expect(sum([0.1, 0.2, 0.3])).toBeCloseTo(0.6);
   });
+
+  it('handles an order with one product', () => {
+    expect(sum([19.99])).toBeCloseTo(19.99);
+  });
+
+  it('handles a discount in the order', () => {
+    expect(sum([100, -20, 5])).toBe(85);
+  });
 });
 
 // Select products using stock availability.
@@ -40,11 +48,21 @@ describe('filter function', () => {
   });
 
   it('returns no products when stock is zero', () => {
-    expect(filter(products, p => p.stock < 0))
-      .toEqual([]);
-  });
+  const outOfStock = [{ id: 4, stock: 0 }];
+  expect(filter(outOfStock, p => p.stock > 0))
+    .toEqual([]);
+});
+it('selects products matching a different condition', () => {
+  expect(filter(products, p => p.stock === 0))
+    .toEqual([products[1]]);
 });
 
+it('does not modify the original product list', () => {
+  const original = products.map(p => ({ ...p }));
+  filter(products, p => p.stock > 0);
+  expect(products).toEqual(original);
+});
+});
 // Group products by their category.
 describe('groupBy function', () => {
   const products = [
@@ -68,6 +86,21 @@ describe('groupBy function', () => {
     expect(groupBy([products[0]], 'category'))
       .toEqual({ Books: [products[0]] });
   });
+  it('preserves product order within each category', () => {
+  const items = [
+    { id: 4, category: 'Books' },
+    { id: 5, category: 'Electronics' },
+    { id: 6, category: 'Books' }
+  ];
+  expect(groupBy(items, 'category').Books)
+    .toEqual([items[0], items[2]]);
+});
+
+it('does not modify the original product list', () => {
+  const original = products.map(p => ({ ...p }));
+  groupBy(products, 'category');
+  expect(products).toEqual(original);
+});
 });
 
 // Sort product prices in numerical order.
@@ -87,6 +120,14 @@ describe('sortAscending function', () => {
     sortAscending(prices);
     expect(prices).toEqual([30, 10, 20]);
   });
+  it('handles duplicate prices', () => {
+  expect(sortAscending([20, 10, 20, 5]))
+    .toEqual([5, 10, 20, 20]);
+});
+
+it('handles an empty price list', () => {
+  expect(sortAscending([])).toEqual([]);
+});
 });
 
 // Validate inventory quantities.
@@ -102,6 +143,13 @@ describe('isInteger function', () => {
   it('rejects a number stored as text', () => {
     expect(isInteger('5')).toBe(false);
   });
+  it('accepts zero as an integer', () => {
+  expect(isInteger(0)).toBe(true);
+});
+
+it('accepts negative whole numbers', () => {
+  expect(isInteger(-5)).toBe(true);
+});
 });
 
 // Validate customer email addresses.
@@ -116,5 +164,12 @@ describe('isEmail function', () => {
 
   it('rejects an empty email address', () => {
     expect(isEmail('')).toBe(false);
+  });
+    it('accepts an email with a subdomain', () => {
+    expect(isEmail('orders@mail.example.com')).toBe(true);
+  });
+
+  it('rejects an email without a domain', () => {
+    expect(isEmail('customer@')).toBe(false);
   });
 });

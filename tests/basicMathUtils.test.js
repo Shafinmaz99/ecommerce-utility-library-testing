@@ -14,4 +14,12 @@ describe('add function', () => {
   it('should add negative numbers', () => {
     expect(add(-5, -3)).toBe(-8);
   });
+
+  it('should add positive and negative numbers', () => {
+  expect(add(-7, 12)).toBe(5);
+});
+
+it('should handle decimal addition', () => {
+  expect(add(0.1, 0.2)).toBeCloseTo(0.3);
+});
 });
